@@ -1,0 +1,112 @@
+{
+  "isLiveClient": true,
+  "categoryId": "clinique-dentaire",
+  "language": "fr",
+  "themeStyle": "clean-medical",
+  "heroVariant": "full-banner",
+  "headerVariant": "centered-crest",
+  "sectionOrder": "services-first",
+  "cardVariant": "elevated-glass",
+  "accentStyle": "blue-trust",
+  "palette": {
+    "primary": "#0891B2",
+    "secondary": "#CFFAFE",
+    "accent": "#003366",
+    "surfaceMode": "light"
+  },
+  "brand": {
+    "name": "Clinique Dentaire OSD",
+    "shortName": "OSD",
+    "tagline": "La modernité au service de votre sourire",
+    "description": "Clinique dentaire moderne située à Concasseur, T1, Conakry. Équipements de pointe et savoir-faire professionnel pour des soins dentaires complets.",
+    "badgeText": "Soins Expert",
+    "establishedYear": "2024"
+  },
+  "contact": {
+    "whatsapp": "https://wa.me/224610517933",
+    "phoneDisplay": "+224 610 51 79 33",
+    "neighborhood": "Concasseur",
+    "city": "Conakry",
+    "hours": "Lun – Sam · 08h00 – 18h00",
+    "social": {
+      "tiktok": "https://www.tiktok.com/@cliniquedentaireosd"
+    }
+  },
+  "images": {
+    "heroUrl": "/assets/images/conakry_medical_health_1796594418414.jpg",
+    "secondaryUrl": "/assets/images/conakry_office_campus_1796594418239.jpg",
+    "gallery": [
+      {
+        "url": "/assets/images/conakry_modern_btp_1796594417070.jpg",
+        "caption": "Salle de soins moderne",
+        "tag": "Clinique"
+      }
+    ]
+  },
+  "services": [
+    {
+      "title": "Consultation",
+      "description": "Examen complet et diagnostic.",
+      "tag": "Soin",
+      "priceOrNote": "Sur rendez-vous"
+    },
+    {
+      "title": "Soins Dentaires",
+      "description": "Traitements professionnels avec équipements de pointe.",
+      "tag": "Dentaire",
+      "priceOrNote": "Sur devis"
+    }
+  ],
+  "testimonials": [],
+  "testimonialsSection": {
+    "kicker": "Témoignages",
+    "title": "Ce que disent nos patientes",
+    "subtitle": "Découvrez nos réalisations",
+    "showRatingSummary": true
+  },
+  "highlights": [
+    "Équipements modernes",
+    "Équipe professionnelle",
+    "Rendez-vous facile",
+    "Tarifs compétitifs"
+  ],
+  "faqs": [
+    {
+      "question": "Comment passer un rendez-vous ?",
+      "answer": "Envoyez-nous un message sur WhatsApp au +224 610 51 79 33."
+    },
+    {
+      "question": "Vos horaires d'ouverture ?",
+      "answer": "Du lundi au samedi de 8h00 à 18h00. Fermé le dimanche."
+    }
+  ],
+  "sectorExtra": {
+    "mode": "specialty-checker",
+    "sectionTitle": "Trouvez le service idéal",
+    "sectionSubtitle": "Sélectionnez votre service pour recevoir un devis immédiat",
+    "ctaLabel": "Prendre rendez-vous",
+    "items": [
+      {
+        "id": "consultation-generale",
+        "title": "Consultation Générale",
+        "category": "Soins",
+        "meta": "Dentaire",
+        "detail": "Examen complet avec radiographies et diagnostic.",
+        "priceOrDelay": "Sur rendez-vous"
+      },
+      {
+        "id": "traitement-dentaire",
+        "title": "Traitement Dentaire",
+        "category": "Dentaire",
+        "meta": "Professionnel",
+        "detail": "Traitements complets avec équipements de pointe.",
+        "priceOrDelay": "Sur devis"
+      }
+    ]
+  },
+  "navigation": [
+    { "label": "Services", "href": "#services" },
+    { "label": "Réservation", "href": "#contact" }
+  ],
+  "showVitflowPreviewBar": true
+}
