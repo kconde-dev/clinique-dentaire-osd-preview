@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { MapPin, MessageCircle, Phone } from 'lucide-react';
 import type { ResolvedClientConfig } from '../types/client';
 import { usePrefersReducedMotion } from '../hooks/useRevealOnScroll';
@@ -14,21 +13,6 @@ export function MobileConversionDock({ config, selectedServices = [] }: MobileCo
   const isEn = language === 'en';
   const hasQueuedServices = selectedServices.length > 0;
   const reducedMotion = usePrefersReducedMotion();
-  const [hideDesktopFloat, setHideDesktopFloat] = useState(false);
-
-  // Hide desktop floating WhatsApp button when the Contact section is visible so it never overlaps the form button
-  useEffect(() => {
-    const contactEl = document.getElementById('contact');
-    if (!contactEl || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setHideDesktopFloat(entry.isIntersecting);
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(contactEl);
-    return () => observer.disconnect();
-  }, []);
 
   const waHref = hasQueuedServices
     ? buildQuickRequestUrl({
@@ -51,8 +35,6 @@ export function MobileConversionDock({ config, selectedServices = [] }: MobileCo
   const activeScaleClass = reducedMotion ? '' : 'active:scale-[0.97]';
 
   return (
-    <>
-      {/* Frosted-glass floating bottom dock (< md) with Call / WhatsApp / Directions */}
       <div
         className="md:hidden fixed bottom-2.5 inset-x-3 z-40 pb-[env(safe-area-inset-bottom)]"
         role="region"
@@ -122,28 +104,5 @@ export function MobileConversionDock({ config, selectedServices = [] }: MobileCo
           </a>
         </div>
       </div>
-
-      {/* Desktop-only floating WhatsApp CTA (hides smoothly when Contact section is visible) */}
-      <a
-        href={waHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-hidden={hideDesktopFloat}
-        tabIndex={hideDesktopFloat ? -1 : 0}
-        aria-label={
-          isEn ? `WhatsApp ${brand.shortName}` : `Écrire sur WhatsApp à ${brand.shortName}`
-        }
-        className={`hidden md:inline-flex btn-sheen fixed bottom-6 right-6 z-40 items-center justify-center gap-2 min-h-[48px] px-5 rounded-full border border-[var(--metal-primary)]/45 shadow-lg hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-200 text-sm font-semibold ${
-          hideDesktopFloat ? 'opacity-0 pointer-events-none translate-y-3' : 'opacity-100'
-        }`}
-        style={{
-          backgroundColor: 'var(--brand-primary)',
-          color: 'var(--brand-on-primary)',
-        }}
-      >
-        <MessageCircle className="w-5 h-5 shrink-0 text-[#7DD3FC]" aria-hidden="true" />
-        <span>WhatsApp</span>
-      </a>
-    </>
   );
 }

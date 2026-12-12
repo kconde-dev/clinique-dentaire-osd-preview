@@ -66,7 +66,7 @@
         "tag": "Salle de Soins"
       },
       {
-        "url": "/src/assets/images/osd_dental_imaging_1797059631953.jpg",
+        "url": "/assets/aistudio/image_7b923461.png",
         "caption": "Imagerie et radiographie numérique sur place pour un diagnostic immédiat avant chaque traitement",
         "tag": "Radiographie HD"
       },
@@ -102,7 +102,7 @@
       "duration": "30 min",
       "comfortNote": "Point de départ · Sans douleur",
       "recommended": true,
-      "imageUrl": "/src/assets/images/osd_dental_imaging_1797059631953.jpg",
+      "imageUrl": "/assets/aistudio/image_1b98919d.png",
       "steps": [
         "Écoute de vos symptômes et antécédents médicaux",
         "Examen clinique complet + radiographie numérique immédiate si besoin",

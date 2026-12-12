@@ -57,7 +57,7 @@ export function generateVCardContent(config: ClientConfig, siteUrl?: string): st
     `TITLE:${escapeVCardValue(brand.badgeText)}`,
     tel ? `TEL;TYPE=WORK,VOICE:${tel}` : '',
     contact.email ? `EMAIL;TYPE=PREF,INTERNET:${contact.email.trim()}` : '',
-    `ADR;TYPE=WORK:;;${escapeVCardValue(contact.address)};${escapeVCardValue(contact.city)};;;Guinée`,
+    `ADR;TYPE=WORK:;;${escapeVCardValue(contact.address || contact.neighborhood)};${escapeVCardValue(contact.city)};;;Guinée`,
     `URL:${resolvedUrl}`,
     `NOTE:${escapeVCardValue(`${brand.tagline} — ${contact.hours}`)}`,
     'END:VCARD',

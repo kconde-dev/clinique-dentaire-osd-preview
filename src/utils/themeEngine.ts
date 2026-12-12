@@ -580,8 +580,20 @@ export function resolveClientConfig(config: ClientConfig): ResolvedClientConfig 
     };
   });
 
+  const resolvedAddress =
+    config.contact.address?.trim() ||
+    `${config.contact.neighborhood}, ${config.contact.city}`;
+
   return {
     ...config,
+    contact: {
+      ...config.contact,
+      email: config.contact.email?.trim() ?? '',
+      address: resolvedAddress,
+      googleMapsUrl:
+        config.contact.googleMapsUrl?.trim() ||
+        `https://maps.google.com/?q=${encodeURIComponent(resolvedAddress)}`,
+    },
     testimonials: normalizedTestimonials,
     testimonialsSection: {
       ...config.testimonialsSection,
