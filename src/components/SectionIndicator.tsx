@@ -171,14 +171,14 @@ export function SectionIndicator({
                 <span
                   className={`relative flex items-center justify-center rounded-full transition-all duration-300 ${
                     isActive
-                      ? 'w-6 h-2.5 shadow-[0_0_12px_rgba(212,175,55,0.65)] ring-1 ring-[#D4AF37]/65'
-                      : 'w-2 h-2 bg-zinc-400/55 dark:bg-zinc-600 group-hover:scale-125 group-hover:bg-[#D4AF37]'
+                      ? 'w-6 h-2.5 shadow-[0_0_12px_rgb(var(--metal-rgb)/0.65)] ring-1 ring-[var(--metal-primary)]/65'
+                      : 'w-2 h-2 bg-zinc-400/55 dark:bg-zinc-600 group-hover:scale-125 group-hover:bg-[var(--metal-primary)]'
                   }`}
                   style={
                     isActive
                       ? {
                           background:
-                            'linear-gradient(90deg, #D4AF37 0%, #E8CC6E 48%, #CBD5E1 100%)',
+                            'linear-gradient(90deg, var(--metal-primary) 0%, var(--metal-soft) 48%, var(--metal-secondary) 100%)',
                         }
                       : undefined
                   }
@@ -236,14 +236,14 @@ export function SectionIndicator({
               <span
                 className={`block rounded-full transition-all duration-300 ${
                   isActive
-                    ? 'w-2.5 h-5 ring-2 ring-[#D4AF37]/65 shadow-[0_0_14px_rgba(212,175,55,0.75)] scale-105'
-                    : 'w-2 h-2 bg-zinc-400/60 dark:bg-zinc-500/70 group-hover:scale-125 group-hover:bg-[#D4AF37]'
+                    ? 'w-2.5 h-5 ring-2 ring-[var(--metal-primary)]/65 shadow-[0_0_14px_rgb(var(--metal-rgb)/0.75)] scale-105'
+                    : 'w-2 h-2 bg-zinc-400/60 dark:bg-zinc-500/70 group-hover:scale-125 group-hover:bg-[var(--metal-primary)]'
                 }`}
                 style={
                   isActive
                     ? {
                         background:
-                          'linear-gradient(180deg, #D4AF37 0%, #E8CC6E 48%, #CBD5E1 100%)',
+                          'linear-gradient(180deg, var(--metal-primary) 0%, var(--metal-soft) 48%, var(--metal-secondary) 100%)',
                       }
                     : undefined
                 }

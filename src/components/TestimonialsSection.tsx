@@ -147,8 +147,8 @@ export function TestimonialsSection({ config, tokens }: TestimonialsSectionProps
               style={{ color: 'var(--brand-accent)' }}
             >
               <span className="inline-flex items-center gap-1.5" aria-hidden="true">
-                <span className="w-1.5 h-1.5 rotate-45 border border-[#D4AF37]/80 bg-gradient-to-br from-[#D4AF37] to-[#CBD5E1] shadow-[0_0_8px_rgba(212,175,55,0.7)]" />
-                <span className="inline-block w-4 h-[1.5px] rounded-full bg-gradient-to-r from-[#D4AF37] to-[#CBD5E1]" />
+                <span className="w-1.5 h-1.5 rotate-45 border border-[var(--metal-primary)]/80 bg-gradient-to-br from-[var(--metal-primary)] to-[var(--metal-secondary)] shadow-[0_0_8px_rgb(var(--metal-rgb)/0.7)]" />
+                <span className="inline-block w-4 h-[1.5px] rounded-full bg-gradient-to-r from-[var(--metal-primary)] to-[var(--metal-secondary)]" />
               </span>
               <span>{kickerText}</span>
             </p>
@@ -220,11 +220,11 @@ export function TestimonialsSection({ config, tokens }: TestimonialsSectionProps
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-[#D4AF37]/45 rounded-tl-[inherit] opacity-60 group-hover:opacity-100 transition-opacity"
+                  className="pointer-events-none absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-[var(--metal-primary)]/45 rounded-tl-[inherit] opacity-60 group-hover:opacity-100 transition-opacity"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-[#CBD5E1]/45 rounded-br-[inherit] opacity-60 group-hover:opacity-100 transition-opacity"
+                  className="pointer-events-none absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-[var(--metal-secondary)]/45 rounded-br-[inherit] opacity-60 group-hover:opacity-100 transition-opacity"
                 />
                 <div className="relative z-10 space-y-3.5">
                   <div className="flex items-center justify-between gap-2">
@@ -264,9 +264,9 @@ export function TestimonialsSection({ config, tokens }: TestimonialsSectionProps
                   <div className="min-w-0 space-y-0.5">
                     <p className="text-sm font-semibold text-white truncate">{clientName}</p>
                     {contextSubtitle ? (
-                      <p className="text-xs text-[#CBD5E1]/85 truncate">{contextSubtitle}</p>
+                      <p className="text-xs text-[var(--metal-secondary)]/85 truncate">{contextSubtitle}</p>
                     ) : (
-                      <p className="text-xs text-[#CBD5E1]/85 truncate">{contact.city}</p>
+                      <p className="text-xs text-[var(--metal-secondary)]/85 truncate">{contact.city}</p>
                     )}
                   </div>
                 </div>
@@ -299,8 +299,8 @@ export function TestimonialsSection({ config, tokens }: TestimonialsSectionProps
                   aria-current={active ? 'true' : undefined}
                   className={`h-2.5 rounded-full transition-all duration-200 ${
                     active
-                      ? 'w-7 bg-gradient-to-r from-[#D4AF37] to-[#CBD5E1] shadow-xs'
-                      : 'w-2.5 bg-white/30 hover:bg-[#D4AF37]/60'
+                      ? 'w-7 bg-gradient-to-r from-[var(--metal-primary)] to-[var(--metal-secondary)] shadow-xs'
+                      : 'w-2.5 bg-white/30 hover:bg-[var(--metal-primary)]/60'
                   }`}
                 />
               );

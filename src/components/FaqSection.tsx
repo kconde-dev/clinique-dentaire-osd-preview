@@ -35,24 +35,24 @@ export function FaqSection({ config, tokens }: FaqSectionProps) {
             !reducedMotion ? `reveal-item ${introVisible ? 'is-revealed' : ''}` : ''
           }`}
         >
-          <p className={`inline-flex items-center gap-2 ${tokens.kickerClass}`} style={{ color: 'var(--brand-accent)' }}>
+          <p className={`inline-flex items-center gap-2 ${tokens.kickerClass}`} style={{ color: 'var(--brand-accent-ink)' }}>
             <span className="inline-flex items-center gap-1.5" aria-hidden="true">
-              <span className="w-1.5 h-1.5 rotate-45 border border-[#D4AF37]/80 bg-gradient-to-br from-[#D4AF37] to-[#CBD5E1] shadow-[0_0_8px_rgba(212,175,55,0.7)]" />
-              <span className="inline-block w-4 h-[1.5px] rounded-full bg-gradient-to-r from-[#D4AF37] to-[#CBD5E1]" />
+              <span className="w-1.5 h-1.5 rotate-45 border border-[var(--metal-primary)]/80 bg-gradient-to-br from-[var(--metal-primary)] to-[var(--metal-secondary)] shadow-[0_0_8px_rgb(var(--metal-rgb)/0.65)]" />
+              <span className="inline-block w-4 h-[1.5px] rounded-full bg-gradient-to-r from-[var(--metal-primary)] to-[var(--metal-secondary)]" />
             </span>
-            <span>{isEn ? 'Frequently Asked Questions' : 'Questions fréquentes'}</span>
+            <span>{isEn ? 'Patient FAQ' : 'Questions fréquentes'}</span>
           </p>
           <h2
             className={`font-display text-2xl sm:text-3xl font-bold text-balance ${tokens.headingTracking}`}
           >
             {isEn
-              ? `Practical answers before contacting ${brand.shortName}`
-              : `Informations pratiques avant votre demande`}
+              ? `Practical answers before visiting ${brand.shortName}`
+              : `Informations pratiques avant votre visite`}
           </h2>
           <p className={`text-sm sm:text-base leading-relaxed ${mutedText}`}>
             {isEn
-              ? 'Hours, intervention zones in Conakry, and payment or booking details.'
-              : 'Délais, zones couvertes à Conakry et modalités simples de prise en charge.'}
+              ? 'Hours, Concasseur Route T1 access, autoclave sterilization, pediatric care, and urgent slots.'
+              : 'Horaires, accès sur la Route T1 à Concasseur, stérilisation autoclave, soins enfants et urgences.'}
           </p>
         </div>
 
@@ -66,11 +66,11 @@ export function FaqSection({ config, tokens }: FaqSectionProps) {
           <div className="absolute inset-x-0 top-0 h-[1.5px] luxe-hairline" aria-hidden="true" />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-[#D4AF37]/45 rounded-tl-[inherit]"
+            className="pointer-events-none absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-[var(--metal-primary)]/45 rounded-tl-[inherit]"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-[#CBD5E1]/45 rounded-br-[inherit]"
+            className="pointer-events-none absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-[var(--metal-secondary)]/45 rounded-br-[inherit]"
           />
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
@@ -83,7 +83,7 @@ export function FaqSection({ config, tokens }: FaqSectionProps) {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full min-h-[56px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.03] active:scale-[0.97] transition-all duration-150"
+                  className="w-full min-h-[54px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-accent)] transition-all duration-150"
                 >
                   <span className="font-display text-base sm:text-lg font-semibold leading-snug">
                     {faq.question}
@@ -92,7 +92,7 @@ export function FaqSection({ config, tokens }: FaqSectionProps) {
                     className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
-                    style={{ color: isOpen ? '#D4AF37' : 'var(--brand-accent)' }}
+                    style={{ color: isOpen ? 'var(--brand-primary)' : 'var(--brand-accent-ink)' }}
                     aria-hidden="true"
                   />
                 </button>
@@ -118,13 +118,13 @@ export function FaqSection({ config, tokens }: FaqSectionProps) {
                         rel="noopener noreferrer"
                         tabIndex={isOpen ? 0 : -1}
                         className="transform-gpu inline-flex items-center gap-1.5 min-h-[40px] text-xs sm:text-sm font-semibold hover:underline active:scale-[0.97] transition-all duration-150"
-                        style={{ color: isDark ? '#E8CC6E' : 'var(--brand-primary)' }}
+                        style={{ color: isDark ? 'var(--metal-soft)' : 'var(--brand-primary)' }}
                       >
-                        <MessageCircle className="w-3.5 h-3.5 shrink-0" style={{ color: '#D4AF37' }} aria-hidden="true" />
+                        <MessageCircle className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--brand-accent-ink)' }} aria-hidden="true" />
                         <span>
                           {isEn
-                            ? 'Ask a similar question on WhatsApp'
-                            : 'Poser une question similaire sur WhatsApp'}
+                            ? 'Ask a follow-up on WhatsApp'
+                            : 'Poser une question sur WhatsApp'}
                         </span>
                       </a>
                     </div>

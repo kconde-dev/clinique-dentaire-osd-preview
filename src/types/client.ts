@@ -47,7 +47,8 @@ export type CardVariant =
 export type AccentStyle =
   | 'gold-luxury'
   | 'silver-modern'
-  | 'balanced-metallic';
+  | 'balanced-metallic'
+  | 'clinical-azure';
 
 export type SurfaceMode = 'light' | 'dark';
 
@@ -89,18 +90,40 @@ export interface BrandConfig {
   description: string;
   badgeText: string;
   establishedYear: string;
+  logoUrl?: string;
+  leadClinician?: string;
+  sterilizationNote?: string;
+}
+
+export interface ContactSocialConfig {
+  facebook?: string;
+  tiktok?: string;
+  instagram?: string;
+  messenger?: string;
+  [key: string]: string | undefined;
 }
 
 export interface ContactConfig {
   whatsapp: string;
   phoneDisplay: string;
-  email: string;
+  email?: string;
   neighborhood: string;
   city: string;
-  address: string;
+  address?: string;
+  landmarks?: string;
+  parkingNote?: string;
   hours: string;
-  googleMapsUrl: string;
+  googleMapsUrl?: string;
   contactEndpoint?: string;
+  paymentMethods?: string[];
+  languagesSpoken?: string[];
+  social?: ContactSocialConfig;
+}
+
+export interface ResolvedContactConfig extends ContactConfig {
+  email: string;
+  address: string;
+  googleMapsUrl: string;
 }
 
 export interface ServiceItem {
@@ -109,6 +132,10 @@ export interface ServiceItem {
   tag: string;
   priceOrNote: string;
   imageUrl?: string;
+  duration?: string;
+  comfortNote?: string;
+  recommended?: boolean;
+  steps?: string[];
 }
 
 export interface GalleryItem {
@@ -237,6 +264,7 @@ export interface ResolvedDesignConfig {
 export interface ResolvedClientConfig
   extends Omit<
     ClientConfig,
+    | 'contact'
     | 'themeStyle'
     | 'heroVariant'
     | 'headerVariant'
@@ -246,6 +274,7 @@ export interface ResolvedClientConfig
     | 'palette'
     | 'design'
   > {
+  contact: ResolvedContactConfig;
   themeStyle: ThemeStyle;
   heroVariant: HeroVariant;
   headerVariant: HeaderVariant;

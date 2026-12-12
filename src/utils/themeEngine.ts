@@ -61,13 +61,13 @@ export const THEME_TOKENS: Record<ThemeStyle, BaseThemeTokens> = {
     radiusCard: 'rounded-2xl',
     radiusButton: 'rounded-xl',
     radiusInner: 'rounded-lg',
-    shadowCard: 'shadow-sm shadow-slate-900/[0.04]',
-    surfaceLight: 'bg-[#F6F9FC] text-slate-900',
-    surfaceCardLight: 'bg-white border border-slate-200/80',
-    borderLight: 'border-slate-200',
-    surfaceDark: 'bg-[#0D131A] text-slate-100',
-    surfaceCardDark: 'bg-[#141D26] border border-slate-800',
-    borderDark: 'border-slate-800',
+    shadowCard: 'shadow-sm shadow-sky-950/[0.04]',
+    surfaceLight: 'bg-[#F6FAFD] text-[#072642]',
+    surfaceCardLight: 'bg-white border border-sky-900/10',
+    borderLight: 'border-sky-900/12',
+    surfaceDark: 'bg-[#081523] text-slate-100',
+    surfaceCardDark: 'bg-[#0E2034] border border-sky-300/15',
+    borderDark: 'border-sky-200/15',
     kickerClass: 'text-xs font-semibold tracking-normal',
     headingTracking: 'tracking-tight',
   },
@@ -165,6 +165,14 @@ export interface AccentMetallicTokens {
 
 export function getAccentMetallicTokens(accentStyle: AccentStyle): AccentMetallicTokens {
   switch (accentStyle) {
+    case 'clinical-azure':
+      return {
+        primary: '#0099DB',
+        soft: '#7DD3FC',
+        secondary: '#CBD5E1',
+        primaryRgb: '0 153 219',
+        secondaryRgb: '203 213 225',
+      };
     case 'gold-luxury':
       return {
         primary: '#d4af37',
@@ -311,6 +319,19 @@ export function getContrastTextColor(hexBackground: string): '#ffffff' | '#0f172
   return whiteContrast >= darkContrast ? '#ffffff' : '#0f172a';
 }
 
+export function getAccessibleAccentInk(accentHex: string, surfaceMode: SurfaceMode): string {
+  if (surfaceMode === 'dark') {
+    return '#7DD3FC';
+  }
+  const normalized = accentHex.trim().toLowerCase();
+  if (normalized === '#0099db') {
+    return '#006B9E';
+  }
+  const lum = getRelativeLuminance(accentHex);
+  const lightCanvasContrast = (0.95 + 0.05) / (lum + 0.05);
+  return lightCanvasContrast >= 4.5 ? accentHex : '#073B66';
+}
+
 export function getSectionSequence(order: SectionOrder): OrderedSectionKey[] {
   switch (order) {
     case 'services-first':
@@ -378,6 +399,7 @@ export const ALL_ACCENT_STYLES: AccentStyle[] = [
   'gold-luxury',
   'silver-modern',
   'balanced-metallic',
+  'clinical-azure',
 ];
 
 interface CuratedPaletteCombo {
@@ -811,10 +833,14 @@ export interface SignatureMetric {
 }
 
 export function buildSignatureMetrics(config: ClientConfig): SignatureMetric[] {
-  const { brand, contact, stats, language } = config;
+  const { brand, contact, stats, language, categoryId } = config;
   const isEn = language === 'en';
   const yearsActive = Math.max(1, 2026 - Number(brand.establishedYear || 2020));
   const area = contact.neighborhood.split(',')[0].trim();
+
+  if (stats && stats.length >= 3) {
+    return stats.slice(0, 3);
+  }
 
   const firstTwo: SignatureMetric[] =
     stats && stats.length >= 2
@@ -830,12 +856,18 @@ export function buildSignatureMetrics(config: ClientConfig): SignatureMetric[] {
           },
         ];
 
-  const thirdMetric: SignatureMetric = {
-    value: area,
-    label: isEn
-      ? `${contact.city} · Est. ${brand.establishedYear}`
-      : `${contact.city} · Depuis ${brand.establishedYear}`,
-  };
+  const thirdMetric: SignatureMetric =
+    categoryId === 'clinique'
+      ? {
+          value: isEn ? 'Autoclave' : 'Stérile 100%',
+          label: isEn ? 'Digital X-ray & strict hygiene' : 'Autoclave & radio numérique',
+        }
+      : {
+          value: area,
+          label: isEn
+            ? `${contact.city} · Est. ${brand.establishedYear}`
+            : `${contact.city} · Depuis ${brand.establishedYear}`,
+        };
 
   return [firstTwo[0], firstTwo[1], thirdMetric];
 }

@@ -1,112 +1,275 @@
 {
   "isLiveClient": true,
-  "categoryId": "clinique-dentaire",
+  "categoryId": "clinique",
   "language": "fr",
-  "themeStyle": "clean-medical",
-  "heroVariant": "full-banner",
-  "headerVariant": "centered-crest",
+  "themeStyle": "modern-clinical",
+  "heroVariant": "split-card",
+  "headerVariant": "clean-bar",
   "sectionOrder": "services-first",
   "cardVariant": "elevated-glass",
-  "accentStyle": "blue-trust",
+  "accentStyle": "clinical-azure",
   "palette": {
-    "primary": "#0891B2",
-    "secondary": "#CFFAFE",
-    "accent": "#003366",
+    "primary": "#073B66",
+    "secondary": "#0B5288",
+    "accent": "#0099DB",
     "surfaceMode": "light"
+  },
+  "design": {
+    "themeStyle": "modern-clinical",
+    "heroVariant": "split-card",
+    "headerVariant": "clean-bar",
+    "sectionOrder": "services-first",
+    "cardVariant": "elevated-glass",
+    "accentStyle": "clinical-azure",
+    "palette": {
+      "primary": "#073B66",
+      "secondary": "#0B5288",
+      "accent": "#0099DB",
+      "surfaceMode": "light"
+    }
   },
   "brand": {
     "name": "Clinique Dentaire OSD",
-    "shortName": "OSD",
+    "shortName": "Clinique Dentaire OSD",
+    "logoUrl": "/assets/aistudio/image_e8aa05fa.png",
     "tagline": "La modernité au service de votre sourire",
-    "description": "Clinique dentaire moderne située à Concasseur, T1, Conakry. Équipements de pointe et savoir-faire professionnel pour des soins dentaires complets.",
-    "badgeText": "Soins Expert",
-    "establishedYear": "2024"
+    "description": "Clinique dentaire moderne à Concasseur (Route T1), Conakry. Plateau technique de pointe, stérilisation autoclave et soins bucco-dentaires doux et transparents pour toute la famille.",
+    "badgeText": "Soins Dentaires & Esthétique",
+    "establishedYear": "2024",
+    "leadClinician": "Équipe de Chirurgiens-Dentistes & Assistants Qualifiés",
+    "sterilizationNote": "Protocole d’asepsie rigoureux : autoclave de stérilisation et consommables à usage unique."
   },
   "contact": {
-    "whatsapp": "https://wa.me/224610517933",
+    "whatsapp": "+224610517933",
     "phoneDisplay": "+224 610 51 79 33",
-    "neighborhood": "Concasseur",
+    "neighborhood": "Concasseur, Route T1",
     "city": "Conakry",
+    "address": "Concasseur, Route T1, Commune de Ratoma, Conakry",
+    "landmarks": "Sur la Route T1 à Concasseur (Commune de Ratoma) — accès direct depuis Kipé, Lambanyi et Hamdallaye",
+    "parkingNote": "Accès plain-pied et stationnement facile devant la clinique sur la T1",
     "hours": "Lun – Sam · 08h00 – 18h00",
+    "googleMapsUrl": "https://maps.google.com/?q=Concasseur+T1+Ratoma+Conakry+Guinea",
+    "paymentMethods": ["Espèces (GNF)", "Orange Money", "MTN MoMo"],
+    "languagesSpoken": ["Français", "Soussou", "Poular", "Malinké", "English"],
     "social": {
+      "facebook": "https://www.facebook.com/p/Clinique-Dentaire-OSD-Conackry-61592208770505/",
       "tiktok": "https://www.tiktok.com/@cliniquedentaireosd"
     }
   },
   "images": {
-    "heroUrl": "/assets/images/conakry_medical_health_1796594418414.jpg",
-    "secondaryUrl": "/assets/images/conakry_office_campus_1796594418239.jpg",
+    "heroUrl": "/src/assets/images/osd_dental_suite_1797059634390.jpg",
+    "secondaryUrl": "/src/assets/images/osd_sterilization_1797060207433.jpg",
     "gallery": [
       {
-        "url": "/assets/images/conakry_modern_btp_1796594417070.jpg",
-        "caption": "Salle de soins moderne",
-        "tag": "Clinique"
+        "url": "/src/assets/images/osd_dental_suite_1797059634390.jpg",
+        "caption": "Salle de soins climatisée équipée de fauteuils ergonomiques et éclairage scialytique de précision",
+        "tag": "Salle de Soins"
+      },
+      {
+        "url": "/src/assets/images/osd_dental_imaging_1797059631953.jpg",
+        "caption": "Imagerie et radiographie numérique sur place pour un diagnostic immédiat avant chaque traitement",
+        "tag": "Radiographie HD"
+      },
+      {
+        "url": "/src/assets/images/osd_sterilization_1797060207433.jpg",
+        "caption": "Espace de stérilisation par autoclave et instrumentation conditionnée sous sachets scellés",
+        "tag": "Stérilisation"
+      },
+      {
+        "url": "/src/assets/images/osd_whitening_smile_1797060207099.jpg",
+        "caption": "Accompagnement esthétique et prévention bucco-dentaire pour retrouver un sourire sain en confiance",
+        "tag": "Sourire & Esthétique"
       }
     ]
   },
+  "stats": [
+    { "value": "6 pôles", "label": "Soins, imagerie & esthétique" },
+    { "value": "6j / 7", "label": "Accueil continu Lun – Sam" },
+    { "value": "100% Stérile", "label": "Autoclave & radio numérique" }
+  ],
+  "highlights": [
+    "Plateau technique & radio numérique",
+    "Stérilisation autoclave entre patients",
+    "Devis clair avant chaque soin",
+    "Urgences prises en charge le jour même"
+  ],
   "services": [
     {
-      "title": "Consultation",
-      "description": "Examen complet et diagnostic.",
-      "tag": "Soin",
-      "priceOrNote": "Sur rendez-vous"
+      "title": "Consultation & Radiographie",
+      "description": "Examen bucco-dentaire complet avec radiographie numérique ciblée et plan de traitement détaillé en toute transparence.",
+      "tag": "Diagnostic",
+      "priceOrNote": "Devis clair sur place",
+      "duration": "30 min",
+      "comfortNote": "Point de départ · Sans douleur",
+      "recommended": true,
+      "imageUrl": "/src/assets/images/osd_dental_imaging_1797059631953.jpg",
+      "steps": [
+        "Écoute de vos symptômes et antécédents médicaux",
+        "Examen clinique complet + radiographie numérique immédiate si besoin",
+        "Explication des options et remise d’un devis transparent avant tout acte"
+      ]
     },
     {
-      "title": "Soins Dentaires",
-      "description": "Traitements professionnels avec équipements de pointe.",
-      "tag": "Dentaire",
-      "priceOrNote": "Sur devis"
+      "title": "Détartrage & Soins des Caries",
+      "description": "Détartrage ultrasonique en douceur, polissage complet et traitement conservateur des caries avec résines esthétiques.",
+      "tag": "Prévention & Soins",
+      "priceOrNote": "Prévention & confort",
+      "duration": "30–45 min",
+      "comfortNote": "Ultrasons doux",
+      "imageUrl": "/src/assets/images/osd_dental_suite_1797059634390.jpg",
+      "steps": [
+        "Élimination douce du tartre supra et sous-gingival par ultrasons",
+        "Polissage de l’émail pour freiner le retour de la plaque dentaire",
+        "Restauration discrète de la carie avec composite à teinte naturelle"
+      ]
+    },
+    {
+      "title": "Prothèses & Couronnes",
+      "description": "Réhabilitation fonctionnelle et esthétique par couronnes céramiques, bridges et prothèses dentaires sur mesure.",
+      "tag": "Esthétique",
+      "priceOrNote": "Sur devis personnalisé",
+      "duration": "2 à 3 séances",
+      "comfortNote": "Céramique teinte naturelle",
+      "imageUrl": "/src/assets/images/osd_prosthetics_1797060206703.jpg",
+      "steps": [
+        "Prise d’empreinte précise et choix de la teinte en harmonie avec vos dents",
+        "Pose d’une protection provisoire confortable pendant la fabrication",
+        "Essayage, ajustement occlusif et scellement définitif durable"
+      ]
+    },
+    {
+      "title": "Orthodontie & Alignement",
+      "description": "Correction de l’alignement dentaire pour enfants, adolescents et adultes avec suivi clinique mensuel attentif.",
+      "tag": "Esthétique",
+      "priceOrNote": "Bilan orthodontique",
+      "duration": "Suivi mensuel",
+      "comfortNote": "Enfants, ados & adultes",
+      "imageUrl": "/src/assets/images/osd_orthodontics_1797060206815.jpg",
+      "steps": [
+        "Bilan morphologique et radiographique complet de la mâchoire",
+        "Mise en place de l’appareillage ou des gouttières adaptées",
+        "Rendez-vous de contrôle réguliers pour guider l’alignement en douceur"
+      ]
+    },
+    {
+      "title": "Extractions & Urgences",
+      "description": "Prise en charge rapide des douleurs aiguës, abcès et extractions dentaires sous anesthésie locale maîtrisée.",
+      "tag": "Chirurgie & Urgences",
+      "priceOrNote": "Accueil prioritaire",
+      "duration": "30 min environ",
+      "comfortNote": "Anesthésie locale douce",
+      "imageUrl": "/src/assets/images/osd_sterilization_1797060207433.jpg",
+      "steps": [
+        "Triage rapide de la douleur et contrôle radiographique de la racine",
+        "Anesthésie locale progressive garantissant une intervention sereine",
+        "Extraction atraumatique et conseils écrits pour une cicatrisation rapide"
+      ]
+    },
+    {
+      "title": "Blanchiment & Esthétique du Sourire",
+      "description": "Éclaircissement dentaire encadré par un praticien pour raviver l’éclat de votre sourire sans fragiliser l’émail.",
+      "tag": "Prévention & Soins",
+      "priceOrNote": "Sur bilan préalable",
+      "duration": "45–60 min",
+      "comfortNote": "Protocole encadré",
+      "imageUrl": "/src/assets/images/osd_whitening_smile_1797060207099.jpg",
+      "steps": [
+        "Vérification préalable de l’absence de carie ou d’inflammation gingivale",
+        "Protection soignée des gencives et application du gel éclaircissant",
+        "Conseils nutritionnels et suivi pour prolonger la luminosité du sourire"
+      ]
     }
   ],
   "testimonials": [],
   "testimonialsSection": {
-    "kicker": "Témoignages",
-    "title": "Ce que disent nos patientes",
-    "subtitle": "Découvrez nos réalisations",
-    "showRatingSummary": true
+    "kicker": "Avis & Communauté",
+    "title": "Votre sourire au cœur de nos priorités",
+    "subtitle": "Échangez avec nos patients et découvrez nos conseils d’hygiène sur Facebook",
+    "showRatingSummary": false
   },
-  "highlights": [
-    "Équipements modernes",
-    "Équipe professionnelle",
-    "Rendez-vous facile",
-    "Tarifs compétitifs"
-  ],
   "faqs": [
     {
-      "question": "Comment passer un rendez-vous ?",
-      "answer": "Envoyez-nous un message sur WhatsApp au +224 610 51 79 33."
+      "question": "Comment prendre rendez-vous à la Clinique Dentaire OSD ?",
+      "answer": "Préparez votre demande en 30 secondes sur ce site pour l’envoyer sur WhatsApp au +224 610 51 79 33, appelez-nous directement ou écrivez-nous sur notre page Facebook officielle."
     },
     {
-      "question": "Vos horaires d'ouverture ?",
-      "answer": "Du lundi au samedi de 8h00 à 18h00. Fermé le dimanche."
+      "question": "Quels sont vos horaires d’ouverture à Concasseur ?",
+      "answer": "La clinique vous accueille du lundi au samedi, de 08h00 à 18h00 sans interruption (y compris sur la pause de midi). Elle est fermée le dimanche."
+    },
+    {
+      "question": "Où se situe exactement la clinique sur la Route T1 ?",
+      "answer": "Nous sommes installés à Concasseur, sur la Route T1 dans la commune de Ratoma à Conakry, avec un accès facile en voiture ou transport en commun depuis Kipé, Lambanyi et Hamdallaye."
+    },
+    {
+      "question": "Prenez-vous en charge les urgences dentaires le jour même ?",
+      "answer": "Oui. Du lundi au samedi, nous réservons des créneaux prioritaires pour soulager les douleurs aiguës, abcès, gonflements ou fractures dentaires le jour même."
+    },
+    {
+      "question": "Le détartrage abîme-t-il l’émail des dents ?",
+      "answer": "Non. Le détartrage par ultrasons décolle uniquement le tartre calcifié par de fines vibrations d’eau sans rayer l’émail, puis nous polissons la surface pour protéger vos gencives."
+    },
+    {
+      "question": "Comment garantissez-vous l’hygiène et la stérilisation des instruments ?",
+      "answer": "Tous les instruments réutilisables sont nettoyés, ensachés individuellement et stérilisés à l’autoclave entre chaque patient, et nos consommables (gants, aiguilles, gobelets) sont à usage unique."
+    },
+    {
+      "question": "Soignez-vous également les enfants et adolescents ?",
+      "answer": "Oui, nous accueillons les enfants dès les premières visites préventives avec une approche rassurante, le scellement des sillons et des bilans d’alignement orthodontique."
     }
   ],
   "sectorExtra": {
     "mode": "specialty-checker",
-    "sectionTitle": "Trouvez le service idéal",
-    "sectionSubtitle": "Sélectionnez votre service pour recevoir un devis immédiat",
+    "sectionTitle": "Préparez votre rendez-vous dentaire",
+    "sectionSubtitle": "Filtrez par spécialité, précisez votre délai et générez votre message WhatsApp prêt à envoyer",
     "ctaLabel": "Prendre rendez-vous",
+    "quickOptionsLabel": "Filtrer par spécialité",
+    "quickOptions": ["Tout voir", "Diagnostic", "Prévention & Soins", "Esthétique", "Urgences"],
+    "secondaryOptionsLabel": "Urgence / Délai souhaité",
+    "secondaryOptions": ["Aujourd'hui (Urgence)", "Cette semaine", "Sur rendez-vous"],
     "items": [
       {
         "id": "consultation-generale",
-        "title": "Consultation Générale",
-        "category": "Soins",
-        "meta": "Dentaire",
-        "detail": "Examen complet avec radiographies et diagnostic.",
-        "priceOrDelay": "Sur rendez-vous"
+        "title": "Consultation & Bilan Dentaire",
+        "category": "Diagnostic",
+        "meta": "Examen complet + radio HD",
+        "detail": "Évaluation clinique complète, radiographie numérique ciblée et devis clair avant tout soin.",
+        "priceOrDelay": "Créneau 30 min",
+        "availability": "Lun – Sam"
       },
       {
-        "id": "traitement-dentaire",
-        "title": "Traitement Dentaire",
-        "category": "Dentaire",
-        "meta": "Professionnel",
-        "detail": "Traitements complets avec équipements de pointe.",
-        "priceOrDelay": "Sur devis"
+        "id": "detartrage-soins",
+        "title": "Détartrage & Soin Conservateur",
+        "category": "Prévention & Soins",
+        "meta": "Ultrasons + polissage",
+        "detail": "Élimination douce du tartre, prévention gingivale et traitement indolore des caries.",
+        "priceOrDelay": "Séance 30–45 min",
+        "availability": "Disponible"
+      },
+      {
+        "id": "prothese-couronne",
+        "title": "Prothèses, Couronnes & Esthétique",
+        "category": "Esthétique",
+        "meta": "Céramique & orthodontie",
+        "detail": "Restauration durable par couronne céramique, éclaircissement encadré ou bilan d’alignement.",
+        "priceOrDelay": "Sur devis",
+        "availability": "Sur bilan"
+      },
+      {
+        "id": "urgence-dentaire",
+        "title": "Urgence Dentaire & Extraction",
+        "category": "Urgences",
+        "meta": "Prise en charge rapide",
+        "detail": "Soulagement prioritaire des douleurs aiguës, abcès ou dents abîmées sous anesthésie locale.",
+        "priceOrDelay": "Créneau prioritaire",
+        "availability": "Le jour même"
       }
     ]
   },
   "navigation": [
-    { "label": "Services", "href": "#services" },
-    { "label": "Réservation", "href": "#contact" }
+    { "label": "Soins", "href": "#services" },
+    { "label": "Rendez-vous", "href": "#offres" },
+    { "label": "La Clinique", "href": "#galerie" },
+    { "label": "Contact", "href": "#contact" }
   ],
   "showVitflowPreviewBar": true
 }

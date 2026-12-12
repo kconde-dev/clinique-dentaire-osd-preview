@@ -51,7 +51,7 @@ export function ScrollProgressBar() {
           transform: `scaleX(${progress})`,
           transformOrigin: 'left center',
           background:
-            'linear-gradient(90deg, var(--brand-primary) 0%, var(--brand-accent) 58%, #E7C873 88%, #FFFFFF 100%)',
+            'linear-gradient(90deg, var(--brand-primary) 0%, var(--brand-accent) 58%, var(--metal-soft) 88%, #FFFFFF 100%)',
           boxShadow: '0 0 12px rgb(var(--brand-accent-rgb) / 0.65)',
         }}
       />

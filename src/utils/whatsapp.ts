@@ -26,6 +26,11 @@ export function buildPhoneHref(phone: string): string {
   return `tel:${clean}`;
 }
 
+export function buildSmsHref(phone: string, message: string): string {
+  const clean = phone.replace(/[^\d+]/g, '');
+  return `sms:${clean}?&body=${encodeURIComponent(message.trim())}`;
+}
+
 export function buildServiceInquiryUrl(
   whatsapp: string,
   brandName: string,

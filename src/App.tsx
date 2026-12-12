@@ -8,6 +8,7 @@ import type {
   ClientConfig,
   HeaderVariant,
   HeroVariant,
+  LanguageCode,
   SectionOrder,
   SurfaceMode,
   ThemeStyle,
@@ -15,6 +16,7 @@ import type {
 import {
   deriveSecondaryHex,
   getAccentMetallicTokens,
+  getAccessibleAccentInk,
   getContrastTextColor,
   getSectionSequence,
   getThemeTokens,
@@ -28,7 +30,6 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { SectorExtraSection } from './components/SectorExtraSection';
 import { FaqSection } from './components/FaqSection';
 import { SectionDivider } from './components/SectionDivider';
-import { SectionIndicator } from './components/SectionIndicator';
 import { SectionSkeleton } from './components/SectionSkeleton';
 import { Footer } from './components/Footer';
 import { MobileConversionDock } from './components/MobileConversionDock';
@@ -58,19 +59,28 @@ export default function App() {
     );
   };
 
+  const handleChangeLanguage = (nextLang: LanguageCode) => {
+    setConfig((prev) => ({
+      ...prev,
+      language: nextLang,
+    }));
+  };
+
   const effectiveConfig = resolveClientConfig(config);
   const tokens = getThemeTokens(effectiveConfig.themeStyle, effectiveConfig.cardVariant);
   const isDark = effectiveConfig.palette.surfaceMode === 'dark';
 
-  // Inject palette + metallic CSS custom properties and sync html .dark class & document title
+  // Inject palette + metallic CSS custom properties and sync html .dark class, lang & document title
   useEffect(() => {
     const root = document.documentElement;
-    const { primary, secondary, accent } = effectiveConfig.palette;
+    const { primary, secondary, accent, surfaceMode } = effectiveConfig.palette;
     const metallic = getAccentMetallicTokens(effectiveConfig.accentStyle);
+    const accessibleInk = getAccessibleAccentInk(accent, surfaceMode);
 
     root.style.setProperty('--brand-primary', primary);
     root.style.setProperty('--brand-secondary', secondary);
     root.style.setProperty('--brand-accent', accent);
+    root.style.setProperty('--brand-accent-ink', accessibleInk);
     root.style.setProperty('--brand-primary-rgb', hexToRgbTuple(primary));
     root.style.setProperty('--brand-secondary-rgb', hexToRgbTuple(secondary));
     root.style.setProperty('--brand-accent-rgb', hexToRgbTuple(accent));
@@ -83,6 +93,8 @@ export default function App() {
     root.style.setProperty('--metal-secondary', metallic.secondary);
     root.style.setProperty('--metal-rgb', metallic.primaryRgb);
     root.style.setProperty('--metal-secondary-rgb', metallic.secondaryRgb);
+
+    root.lang = effectiveConfig.language;
 
     if (isDark) {
       root.classList.add('dark');
@@ -180,6 +192,18 @@ export default function App() {
       data-accent-style={effectiveConfig.accentStyle}
       data-category-id={effectiveConfig.categoryId}
     >
+      {/* Accessible Skip-to-Content Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:font-semibold focus:text-sm focus:shadow-lg"
+        style={{
+          backgroundColor: 'var(--brand-primary)',
+          color: 'var(--brand-on-primary)',
+        }}
+      >
+        {effectiveConfig.language === 'en' ? 'Skip to main content' : 'Aller au contenu principal'}
+      </a>
+
       <ScrollProgressBar />
       {!effectiveConfig.isLiveClient && (
         <TemplateTester
@@ -196,9 +220,10 @@ export default function App() {
         config={effectiveConfig}
         tokens={tokens}
         onOpenTester={!effectiveConfig.isLiveClient ? () => setTesterOpen(true) : undefined}
+        onChangeLanguage={handleChangeLanguage}
       />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <Hero config={effectiveConfig} tokens={tokens} />
 
         <SectionDivider />
@@ -257,7 +282,7 @@ export default function App() {
               variant="gallery"
               tokens={tokens}
               isDark={isDark}
-              cardCount={effectiveConfig.images?.gallery?.length || 3}
+              cardCount={effectiveConfig.images?.gallery?.length || 4}
             />
           }
         >
@@ -283,13 +308,12 @@ export default function App() {
             key={`contact-${effectiveConfig.categoryId}`}
             config={effectiveConfig}
             tokens={tokens}
+            selectedServices={selectedServices}
           />
         </Suspense>
       </main>
 
       <Footer config={effectiveConfig} tokens={tokens} />
-
-      <SectionIndicator config={effectiveConfig} variant="rail" />
 
       <MobileConversionDock config={effectiveConfig} selectedServices={selectedServices} />
     </div>

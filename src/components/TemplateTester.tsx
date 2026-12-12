@@ -79,14 +79,15 @@ const ACCENT_STYLE_LABELS: Record<AccentStyle, string> = {
   'gold-luxury': 'Or Luxe',
   'silver-modern': 'Argent Moderne',
   'balanced-metallic': 'Or & Argent',
+  'clinical-azure': 'Azur Clinique',
 };
 
 const BRAND_COLOR_SWATCHES = [
+  { label: 'Clinique OSD', primary: '#073B66', accent: '#0099DB' },
   { label: 'Atlantique', primary: '#0F3D5E', accent: '#D97706' },
   { label: 'Émeraude', primary: '#0B4F3F', accent: '#D4AF37' },
   { label: 'Bordeaux', primary: '#5E1929', accent: '#D4AF37' },
   { label: 'Obsidienne', primary: '#18181B', accent: '#C89B2B' },
-  { label: 'Terracotta', primary: '#2B3A4A', accent: '#C2591A' },
   { label: 'Cobalt', primary: '#163C6B', accent: '#0D9488' },
 ] as const;
 
@@ -224,7 +225,7 @@ export function TemplateTester({
                     Testeur VitFlow Conakry
                   </h2>
                   <p className="text-xs text-[#CBD5E1]/75 truncate">
-                    15 secteurs · 4 styles · 4 cartes · 3 métaux
+                    15 secteurs · 4 styles · 4 cartes · 4 finitions
                   </p>
                 </div>
               </div>
