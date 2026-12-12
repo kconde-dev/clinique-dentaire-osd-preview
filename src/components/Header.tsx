@@ -228,7 +228,7 @@ export function Header({ config, tokens, onOpenTester, onChangeLanguage }: Heade
     onChangeLanguage ? (
       <div
         className={`inline-flex items-center rounded-lg border border-sky-900/12 dark:border-white/15 bg-sky-50/60 dark:bg-white/[0.04] p-0.5 shrink-0 ${
-          compact ? '' : 'hidden lg:inline-flex'
+          compact ? '' : 'hidden md:inline-flex'
         }`}
         role="group"
         aria-label={isEn ? 'Language switcher' : 'Choix de la langue'}
@@ -288,7 +288,7 @@ export function Header({ config, tokens, onOpenTester, onChangeLanguage }: Heade
       <a
         href="#offres"
         onClick={(e) => handleAnchorClick(e, '#offres')}
-        className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors whitespace-nowrap shrink-0"
+        className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors whitespace-nowrap shrink-0"
       >
         <HeartPulse className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>{isEn ? 'Urgent Care' : 'Urgence'}</span>
@@ -313,7 +313,7 @@ export function Header({ config, tokens, onOpenTester, onChangeLanguage }: Heade
 
   const renderStatusPill = () => (
     <span
-      className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap shrink-0 ${
+      className={`hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap shrink-0 ${
         openStatus.isOpen
           ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/30'
           : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/30'

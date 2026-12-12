@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Quote, ShieldCheck, Star } from 'lucide-react';
+import { Clock, ExternalLink, FileText, Globe, Quote, ShieldCheck, Star } from 'lucide-react';
 import type { ResolvedClientConfig } from '../types/client';
 import type { ThemeTokens } from '../utils/themeEngine';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
@@ -49,7 +49,164 @@ export function TestimonialsSection({ config, tokens }: TestimonialsSectionProps
         : testimonials || [];
 
   if (!items || items.length === 0) {
-    return null;
+    const commitments = isEn
+      ? [
+          {
+            icon: FileText,
+            title: 'Clear quote before care',
+            detail: 'We walk through your dental exam and exact treatment options before starting.',
+          },
+          {
+            icon: ShieldCheck,
+            title: 'Autoclave hygiene 134 °C',
+            detail: 'Sealed instrument kits and strictly single-use consumables for every patient.',
+          },
+          {
+            icon: Clock,
+            title: 'Same-day urgent relief',
+            detail: 'Dedicated emergency slots Mon–Sat from 08:00 to 18:00 without lunch break.',
+          },
+          {
+            icon: Globe,
+            title: 'Multilingual reception',
+            detail: (contact.languagesSpoken || ['Français', 'Soussou', 'Poular', 'Malinké', 'English']).join(' · '),
+          },
+        ]
+      : [
+          {
+            icon: FileText,
+            title: 'Devis clair avant chaque soin',
+            detail: 'Nous vous expliquons l’examen clinique et le tarif exact avant toute intervention.',
+          },
+          {
+            icon: ShieldCheck,
+            title: 'Stérilisation autoclave 134 °C',
+            detail: 'Instruments conditionnés sous sachets scellés et consommables à usage unique.',
+          },
+          {
+            icon: Clock,
+            title: 'Urgences reçues le jour même',
+            detail: 'Accueil continu du lundi au samedi de 08h00 à 18h00 sans fermeture le midi.',
+          },
+          {
+            icon: Globe,
+            title: 'Accueil multilingue à Ratoma',
+            detail: (contact.languagesSpoken || ['Français', 'Soussou', 'Poular', 'Malinké', 'English']).join(' · '),
+          },
+        ];
+
+    return (
+      <section
+        id="communaute"
+        className="scroll-mt-24 relative overflow-hidden py-12 sm:py-16 px-4 sm:px-6 text-white"
+      >
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(160deg, rgb(var(--brand-primary-rgb) / 1) 0%, rgb(var(--brand-secondary-rgb) / 0.92) 55%, #05223B 100%)',
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative max-w-6xl mx-auto space-y-7">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <p className={`inline-flex items-center gap-2 ${tokens.kickerClass} text-[#7DD3FC]`}>
+                <span>{isEn ? 'Patient Trust & Community' : 'Engagements & Communauté'}</span>
+              </p>
+              <h2 className={`font-display text-2xl sm:text-3xl font-bold text-white text-balance ${tokens.headingTracking}`}>
+                {isEn
+                  ? 'Transparent, reassuring care in Concasseur'
+                  : 'Votre sourire entre des mains attentives à Conakry'}
+              </h2>
+            </div>
+            <p className="text-sm text-white/80 max-w-md">
+              {isEn
+                ? 'Follow our verified channels for oral hygiene advice, real-time announcements, and direct patient support.'
+                : 'Retrouvez nos conseils d’hygiène, annonces d’horaires et échanges patients sur nos canaux officiels.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {commitments.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className={`p-5 bg-white/[0.08] border border-white/15 backdrop-blur-sm ${tokens.radiusCard} space-y-2.5`}
+                >
+                  <span className="w-9 h-9 inline-flex items-center justify-center rounded-lg bg-white/10 border border-white/20 text-[#7DD3FC]">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-base font-bold text-white leading-snug">{item.title}</h3>
+                  <p className="text-xs sm:text-sm leading-relaxed text-white/80">{item.detail}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          {(contact.social?.facebook || contact.social?.tiktok) && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {contact.social?.facebook && (
+                <a
+                  href={contact.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group flex items-center justify-between gap-4 p-5 bg-white/[0.09] hover:bg-white/[0.14] border border-white/20 transition-colors ${tokens.radiusCard}`}
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-xl bg-[#1877F2] text-white shadow-sm">
+                      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
+                        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                      </svg>
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-display text-sm sm:text-base font-bold text-white truncate">
+                        Clinique Dentaire OSD Conakry
+                      </p>
+                      <p className="text-xs text-white/80 truncate">
+                        {isEn
+                          ? 'Official Facebook page · Patient updates & hours'
+                          : 'Page Facebook officielle · Actualités & questions patients'}
+                      </p>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-4 h-4 shrink-0 text-[#7DD3FC] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </a>
+              )}
+
+              {contact.social?.tiktok && (
+                <a
+                  href={contact.social.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group flex items-center justify-between gap-4 p-5 bg-white/[0.09] hover:bg-white/[0.14] border border-white/20 transition-colors ${tokens.radiusCard}`}
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-xl bg-zinc-950 text-white border border-white/20 shadow-sm">
+                      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z" />
+                      </svg>
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-display text-sm sm:text-base font-bold text-white truncate">
+                        @cliniquedentaireosd
+                      </p>
+                      <p className="text-xs text-white/80 truncate">
+                        {isEn
+                          ? 'TikTok · Oral care & prevention tips'
+                          : 'TikTok · Conseils pratiques d’hygiène bucco-dentaire'}
+                      </p>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-4 h-4 shrink-0 text-[#7DD3FC] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+    );
   }
 
   const avgRating = (

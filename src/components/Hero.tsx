@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Clock,
   MapPin,
-  MessageCircle,
   Phone,
   ShieldCheck,
   Stethoscope,
@@ -30,7 +29,6 @@ interface HeroProps {
 export function Hero({ config, tokens }: HeroProps) {
   const [savedVcard, setSavedVcard] = useState(false);
   const [clockTick, setClockTick] = useState(() => Date.now());
-  const auraUid = useId().replace(/:/g, '');
   const {
     brand,
     contact,
@@ -64,7 +62,7 @@ export function Hero({ config, tokens }: HeroProps) {
   const dividerClass = isDark ? tokens.borderDark : tokens.borderLight;
   const mutedText = isDark ? 'text-zinc-300' : 'text-zinc-600';
 
-  const mobilePrimaryCtaLabel =
+  const primaryBookingLabel =
     config.sectorExtra.mode === 'showcase-booking'
       ? isEn
         ? 'Book Now'
@@ -76,7 +74,6 @@ export function Hero({ config, tokens }: HeroProps) {
         : isEn
           ? 'Request a Quote'
           : 'Demander un devis';
-  const desktopPrimaryCtaLabel = isEn ? 'Book on WhatsApp' : 'Prendre RDV sur WhatsApp';
   const secondaryAnchorLabel = isEn ? 'Explore treatments' : 'Découvrir nos soins';
 
   const signatureMetrics = buildSignatureMetrics(config);
@@ -194,37 +191,21 @@ export function Hero({ config, tokens }: HeroProps) {
         centered ? 'justify-center' : ''
       }`}
     >
-      {/* Mobile (< md): Primary appointment builder anchor */}
+      {/* Unified Primary Booking CTA -> guided 2-step appointment builder */}
       <a
         href="#offres"
-        className={`md:hidden btn-sheen transform-gpu inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 text-sm font-semibold whitespace-nowrap border border-[var(--metal-soft)]/55 shadow-lg transition-all duration-150 active:scale-[0.97] ${tokens.radiusButton}`}
+        className={`btn-sheen transform-gpu inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 text-sm sm:text-base font-semibold whitespace-nowrap border border-sky-200/45 shadow-lg hover:-translate-y-0.5 transition-all duration-150 hover:opacity-95 active:scale-[0.97] ${tokens.radiusButton}`}
         style={{
           backgroundColor: 'var(--brand-accent)',
           color: 'var(--brand-on-accent)',
-          boxShadow: '0 12px 26px -8px rgb(var(--brand-accent-rgb) / 0.55), inset 0 1px 0 rgba(255,255,255,0.28)',
+          boxShadow: '0 12px 26px -8px rgb(var(--brand-accent-rgb) / 0.5), inset 0 1px 0 rgba(255,255,255,0.28)',
         }}
       >
-        <span>{mobilePrimaryCtaLabel}</span>
+        <span>{primaryBookingLabel}</span>
         <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
       </a>
 
-      {/* Desktop (md+): Single bold primary WhatsApp CTA */}
-      <a
-        href={primaryWaHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`hidden md:inline-flex btn-sheen transform-gpu items-center justify-center gap-2 min-h-[48px] px-5 py-3 text-sm sm:text-base font-semibold whitespace-nowrap border border-[var(--metal-soft)]/55 shadow-lg hover:-translate-y-0.5 transition-all duration-150 hover:opacity-95 active:scale-[0.97] ${tokens.radiusButton}`}
-        style={{
-          backgroundColor: 'var(--brand-accent)',
-          color: 'var(--brand-on-accent)',
-          boxShadow: '0 12px 28px -8px rgb(var(--brand-accent-rgb) / 0.55), inset 0 1px 0 rgba(255,255,255,0.28)',
-        }}
-      >
-        <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-        <span>{desktopPrimaryCtaLabel}</span>
-      </a>
-
-      {/* Desktop direct click-to-call phone link */}
+      {/* Direct click-to-call phone link */}
       <a
         href={phoneHref}
         className={`hidden md:inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 text-sm font-semibold tabular-nums whitespace-nowrap text-white bg-white/[0.1] border border-white/25 backdrop-blur-sm hover:bg-white/[0.18] transition-all duration-150 active:scale-[0.97] ${tokens.radiusButton}`}
@@ -236,7 +217,7 @@ export function Hero({ config, tokens }: HeroProps) {
       {/* Secondary Anchor CTA */}
       <a
         href="#services"
-        className={`inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white/95 bg-white/[0.06] border border-white/20 backdrop-blur-sm hover:bg-white/[0.14] transition-all duration-150 active:scale-[0.97] ${tokens.radiusButton}`}
+        className={`inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white/95 bg-white/[0.06] border border-white/20 backdrop-blur-sm hover:bg-white/[0.14] transition-all duration-150 active:scale-[0.97] ${tokens.radiusButton}`}
       >
         <span>{secondaryAnchorLabel}</span>
         <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -247,76 +228,16 @@ export function Hero({ config, tokens }: HeroProps) {
   const renderShowcasePhotoFrame = (secondarySrc?: string) => {
     const statusLabel = isEn ? 'Same-day emergency care' : 'Urgences reçues le jour même';
 
-    const frameGradA = `${auraUid}-frame-a`;
-    const frameGradB = `${auraUid}-frame-b`;
-    const frameRingGrad = `${auraUid}-frame-ring`;
-
     return (
-      <div key={`${categoryId}-${heroVariant}-showcase-aura`} className="hero-animate-5 group relative">
-        <svg
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 600 420"
-          preserveAspectRatio="xMidYMid slice"
-          className="aura-showcase-a z-0 pointer-events-none absolute -inset-8 sm:-inset-10 w-[calc(100%+4rem)] sm:w-[calc(100%+5rem)] h-[calc(100%+4rem)] sm:h-[calc(100%+5rem)] blur-2xl sm:blur-3xl transition-opacity duration-500 group-hover:opacity-95 transform-gpu"
-        >
-          <defs>
-            <radialGradient id={frameGradA} cx="32%" cy="28%" r="58%">
-              <stop offset="0%" stopColor="var(--metal-primary)" stopOpacity="0.46" />
-              <stop offset="45%" stopColor="var(--brand-accent)" stopOpacity="0.3" />
-              <stop offset="100%" stopColor="var(--brand-accent)" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id={frameRingGrad} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="var(--metal-primary)" stopOpacity="0.52" />
-              <stop offset="50%" stopColor="var(--metal-secondary)" stopOpacity="0.36" />
-              <stop offset="100%" stopColor="var(--brand-accent)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <ellipse cx="220" cy="145" rx="235" ry="155" fill={`url(#${frameGradA})`} />
-          <ellipse
-            cx="300"
-            cy="210"
-            rx="255"
-            ry="170"
-            fill="none"
-            stroke={`url(#${frameRingGrad})`}
-            strokeWidth="2.5"
-          />
-        </svg>
-
-        <svg
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 600 420"
-          preserveAspectRatio="xMidYMid slice"
-          className="aura-showcase-b z-0 pointer-events-none absolute -inset-6 sm:-inset-8 w-[calc(100%+3rem)] sm:w-[calc(100%+4rem)] h-[calc(100%+3rem)] sm:h-[calc(100%+4rem)] blur-2xl sm:blur-3xl transition-opacity duration-500 group-hover:opacity-90 transform-gpu"
-        >
-          <defs>
-            <radialGradient id={frameGradB} cx="74%" cy="72%" r="58%">
-              <stop offset="0%" stopColor="var(--brand-secondary)" stopOpacity="0.48" />
-              <stop offset="48%" stopColor="var(--metal-secondary)" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="var(--metal-secondary)" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <ellipse cx="415" cy="285" rx="230" ry="155" fill={`url(#${frameGradB})`} />
-          <circle cx="150" cy="315" r="115" fill={`url(#${frameGradB})`} opacity="0.65" />
-        </svg>
-
-        {/* Refined clinical outer frame */}
+      <div key={`${categoryId}-${heroVariant}-showcase-frame`} className="hero-animate-5 group relative">
+        {/* Crisp calm clinical frame */}
         <div
-          className="relative z-10 p-[1.5px] rounded-2xl transform-gpu transition-transform duration-300 group-hover:-translate-y-0.5"
+          className="relative z-10 rounded-2xl border border-white/25 bg-zinc-950 overflow-hidden transform-gpu transition-transform duration-300 group-hover:-translate-y-0.5"
           style={{
-            background:
-              'linear-gradient(135deg, rgb(var(--metal-rgb) / 0.95) 0%, rgb(var(--metal-secondary-rgb) / 0.88) 26%, rgb(var(--brand-accent-rgb) / 0.82) 56%, rgb(var(--metal-secondary-rgb) / 0.7) 80%, rgb(var(--metal-rgb) / 0.9) 100%)',
-            boxShadow:
-              '0 26px 58px -14px rgba(0, 0, 0, 0.72), 0 0 44px -12px rgb(var(--metal-rgb) / 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55)',
+            boxShadow: '0 24px 52px -14px rgba(0, 0, 0, 0.68)',
           }}
         >
-          <div className="relative overflow-hidden rounded-[15px] bg-zinc-950 ring-1 ring-inset ring-white/20">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-5 top-0 z-20 h-[1.5px] bg-gradient-to-r from-transparent via-[var(--metal-secondary)]/95 to-transparent opacity-85"
-            />
+          <div className="relative overflow-hidden">
             {secondarySrc ? (
               <div className="grid grid-cols-2 gap-1 aspect-[16/10]">
                 <SmartImage

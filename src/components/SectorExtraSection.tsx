@@ -81,6 +81,8 @@ export function SectorExtraSection({
 
   useEffect(() => {
     setIntentChip(defaultIntentChips[0]);
+    setSelectedPrimary(quickOpts[0] ?? '');
+    setSelectedTiming(secondaryOpts[1] ?? secondaryOpts[0] ?? '');
     setSelectedSlot(timeSlotChips[0]);
     setPatientType(patientTypeChips[0]);
     setSelectedSymptoms([]);

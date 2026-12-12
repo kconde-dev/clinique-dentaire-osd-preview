@@ -23,6 +23,7 @@ import {
   hexToRgbTuple,
   resolveClientConfig,
 } from './utils/themeEngine';
+import { applyClinicLanguage } from './utils/clinicLocale';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProofSection } from './components/ProofSection';
@@ -60,13 +61,14 @@ export default function App() {
   };
 
   const handleChangeLanguage = (nextLang: LanguageCode) => {
+    setSelectedServices([]);
     setConfig((prev) => ({
       ...prev,
       language: nextLang,
     }));
   };
 
-  const effectiveConfig = resolveClientConfig(config);
+  const effectiveConfig = applyClinicLanguage(resolveClientConfig(config));
   const tokens = getThemeTokens(effectiveConfig.themeStyle, effectiveConfig.cardVariant);
   const isDark = effectiveConfig.palette.surfaceMode === 'dark';
 

@@ -13,6 +13,7 @@ import {
   Phone,
   RotateCcw,
   Send,
+  ShieldCheck,
   UserPlus,
 } from 'lucide-react';
 import type { ResolvedClientConfig } from '../types/client';
@@ -412,6 +413,42 @@ export function ContactSection({
                   )}
                 </div>
 
+                {/* Visual Route T1 · Concasseur Wayfinding Corridor */}
+                <div
+                  className={`p-3 rounded-xl border ${dividerClass} ${
+                    isDark ? 'bg-zinc-950/50' : 'bg-white/85'
+                  } space-y-2`}
+                  aria-label={isEn ? 'Route T1 access corridor schematic' : 'Schéma d’accès Route T1 à Concasseur'}
+                >
+                  <div className="flex items-center justify-between text-[11px] font-semibold">
+                    <span className={subtleMeta}>Hamdallaye / Kipé</span>
+                    <span style={{ color: 'var(--brand-accent-ink)' }}>
+                      Concasseur · Route T1
+                    </span>
+                    <span className={subtleMeta}>Lambanyi</span>
+                  </div>
+                  <div className="relative flex items-center justify-between px-1">
+                    <span className="h-[2px] w-full rounded-full bg-gradient-to-r from-sky-300/60 via-[#0099DB] to-sky-300/60" aria-hidden="true" />
+                    <span
+                      className="absolute left-1 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-500 ring-2 ring-white dark:ring-zinc-900"
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#073B66] ring-4 ring-[#0099DB]/25 flex items-center justify-center"
+                      aria-hidden="true"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                    </span>
+                    <span
+                      className="absolute right-1 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-500 ring-2 ring-white dark:ring-zinc-900"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <p className={`text-[11px] text-center font-medium ${mutedText}`}>
+                    {brand.shortName} · {isEn ? 'Direct access along Route T1' : 'Accès direct en bordure de la Route T1'}
+                  </p>
+                </div>
+
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-white/[0.06] text-[#073B66] dark:text-[#7DD3FC] border border-[#073B66]/15 dark:border-white/15">
                     Ratoma · Concasseur (T1) · Conakry
@@ -695,6 +732,29 @@ export function ContactSection({
                         ? 'Fill in your contact details to prepare your structured WhatsApp message.'
                         : 'Remplissez vos coordonnées pour préparer votre message vers WhatsApp ou SMS.'}
                     </p>
+                  </div>
+
+                  {/* First-visit calm reassurance strip */}
+                  <div
+                    className={`p-3 rounded-xl border ${dividerClass} ${
+                      isDark ? 'bg-white/[0.04]' : 'bg-white/80'
+                    } flex items-start gap-2.5 text-xs`}
+                  >
+                    <ShieldCheck
+                      className="w-4 h-4 shrink-0 mt-0.5"
+                      style={{ color: 'var(--brand-accent-ink)' }}
+                      aria-hidden="true"
+                    />
+                    <div className="space-y-0.5">
+                      <p className="font-semibold">
+                        {isEn ? 'First time visiting?' : 'Première visite ?'}
+                      </p>
+                      <p className={mutedText}>
+                        {isEn
+                          ? 'We start with an attentive checkup, digital X-ray only if needed, and a clear quote before any treatment.'
+                          : 'Accueil serein, radio numérique ciblée si nécessaire et devis expliqué clairement avant tout soin.'}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">

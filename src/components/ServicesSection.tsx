@@ -397,6 +397,15 @@ export function ServicesSection({
                               <span>{isEn ? 'Selected' : 'Sélectionné'}</span>
                             </span>
                           )}
+
+                          {service.steps && service.steps.length > 0 && (
+                            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-950/75 backdrop-blur-md text-[11px] font-medium text-white/95 border border-white/15 opacity-95 group-hover/service:bg-[#073B66]/95 transition-colors">
+                              <Info className="w-3 h-3 shrink-0 text-[#7DD3FC]" aria-hidden="true" />
+                              <span>
+                                {service.steps.length} {isEn ? 'steps' : 'étapes'}
+                              </span>
+                            </span>
+                          )}
                         </button>
                       )}
 
@@ -432,13 +441,21 @@ export function ServicesSection({
 
                           <p className={`text-sm leading-relaxed ${mutedText}`}>{service.description}</p>
 
-                          {service.comfortNote && (
+                          {(service.comfortNote || service.priceOrNote) && (
                             <p
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold"
+                              className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-semibold"
                               style={{ color: 'var(--brand-accent-ink)' }}
                             >
                               <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>{service.comfortNote}</span>
+                              <span>{service.comfortNote || service.priceOrNote}</span>
+                              {service.comfortNote && service.priceOrNote && (
+                                <>
+                                  <span aria-hidden="true" className="opacity-50">
+                                    ·
+                                  </span>
+                                  <span>{service.priceOrNote}</span>
+                                </>
+                              )}
                             </p>
                           )}
                         </div>
@@ -448,11 +465,11 @@ export function ServicesSection({
                             <button
                               type="button"
                               onClick={() => setDetailService(service)}
-                              className={`inline-flex items-center gap-1.5 min-h-[40px] px-2.5 py-1.5 text-xs font-semibold rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors`}
+                              className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 text-xs font-semibold border border-sky-900/15 dark:border-white/15 bg-sky-50/55 dark:bg-white/[0.04] hover:border-[var(--metal-primary)]/60 transition-colors ${tokens.radiusButton}`}
                               style={{ color: isDark ? 'var(--metal-soft)' : 'var(--brand-primary)' }}
                             >
                               <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>{isEn ? 'How it works' : 'Déroulement'}</span>
+                              <span>{isEn ? 'Visit steps' : 'Déroulement'}</span>
                             </button>
 
                             <button
